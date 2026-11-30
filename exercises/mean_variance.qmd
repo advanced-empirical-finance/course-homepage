@@ -1,5 +1,5 @@
 ---
-title: Mean-variance optimization
+title: "Exercise 2: Mean-variance optimization"
 eval: false
 aliases:
   - portfolio_choice.html

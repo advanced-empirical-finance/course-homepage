@@ -1,6 +1,6 @@
 
 ---
-title: Technical prerequisites
+title: "Exercise 0: Technical prerequisites"
 --- 
 
 Before we begin working with R, Python, and Quarto in Advanced Empirical Finance, please set up your computer so that you can run code from day one. No prior experience with programming or development tools is required — this guide walks you through everything step by step. Should you encounter any issues, please do not hesitate to contact your TAs or me for assistance. To facilitate collaboration, please ask me via the Absalon discussion board to make sure everyone can benefit from the solution.

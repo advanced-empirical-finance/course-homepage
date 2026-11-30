@@ -1,5 +1,5 @@
 ---
-title: Factor selection via machine learning
+title: "Exercise 8: Factor selection via machine learning"
 ---
 
 This exercise goes with [lecture 10](../slides/aef-10-machine-learning-foundations.pdf). You work through the Tidy Finance chapter [Factor selection via machine learning](https://www.tidy-finance.org/chapters/factor-selection-via-machine-learning.html) on your own; the chapter shows the R and the Python code side by side. The chapter introduces ridge regression, the lasso and the elastic net, and the machine learning workflow of *tidymodels* (R) and *scikit-learn* (Python): split the sample, pre-process the data, specify and fit a model, and choose its penalty by cross-validation. Run the code of the chapter in your copy of the course repository as you read.

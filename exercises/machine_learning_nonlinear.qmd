@@ -1,5 +1,5 @@
 ---
-title: Neural network forecasts
+title: "Exercise 9: Neural network forecasts"
 eval: false
 ---
 

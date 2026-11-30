@@ -1,5 +1,5 @@
 ---
-title: Data for machine learning
+title: "Exercise 6: Data for machine learning"
 eval: false
 aliases:
   - gu_kelly_xiu.html
