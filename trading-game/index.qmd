@@ -25,7 +25,7 @@ The game gives us shared material to discuss in class. Every submission carries 
 
 ## Teams and timeline
 
-- A team has 1 to 3 students. **Sign up as a group on Absalon during the dry run**, in the group set *Trading game teams*, also if you work alone. Teams cannot change after the dry run.
+- A team has 1 to 3 students. **Sign up as a group on Absalon during the dry run**, in the group set *Teams*, also if you work alone. Teams cannot change after the dry run.
 - Each team gets one **token**: a key, like a password, that identifies your team to the trading game. The client packages and the dashboard use it to authenticate you. Every member of your team receives the token by email from Absalon within a day of signing up. Keep it within your team.
 - Each team starts with **$1,000,000** in cash.
 - **Dry run:** from 25 January until 12 February 2027, the day after the first lecture, to try the tools and form your team. Afterwards all trades and results are deleted: every team starts again with $1,000,000 on 16 February, with the same token, and submissions from the dry run do not carry over.
