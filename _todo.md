@@ -11,12 +11,11 @@ Access works since 16 November 2026 (token on eumel, renewed 19 November). Since
 - the group set *Teams*: self sign-up, at most 3 members, empty groups Team 1 to Team 45;
 - the folder `data` with `crsp_monthly.parquet` and the two VOLARE files;
 - the discussion *Exercise 1: aggregate trading volume*;
-- the Leganto tool in the navigation; the reading list prepared as three RIS files, one per section (`~/data/absalon/` on eumel).
+- the Leganto reading list, built and published by S on 30 November 2026 (three sections: From portfolio choice to pricing, Machine learning and the SDF, High-frequency data; RIS files in `~/data/absalon/` on eumel).
 
 Open:
 
 - [ ] **S:** in each assignment, open FeedbackFruits once and set it up for 2027: team submission via *Teams*, review phase from the deadline to seven days later, criteria.
-- [ ] **S:** build the Leganto reading list from the three RIS files (sections: From portfolio choice to pricing, Machine learning and the SDF, High-frequency data) and publish it.
 - [ ] **C:** after S's final read of the assignment texts, upload the final PDFs over the drafts; add the survey link to each assignment.
 - [ ] **C:** once KU has created the 2027 course (after showing S the list): copy everything from the sandbox, set the course id for the trading game scripts (`CANVAS_COURSE_ID`), check that the FeedbackFruits activities and the group set came along, and copy the Leganto list ("Select existing list", "Copy list").
 
