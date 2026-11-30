@@ -66,6 +66,5 @@ The three assignment texts are drafted (27 November 2026): `mandatory-assignment
 
 ## Waiting for others
 
-- KU administration (Sara Holm-Meier): the exam dates are removed from kurser.ku.dk (30 November 2026); the 75 hours of the old exam are to move to the workload category "Projektarbejde", once S has answered her.
 - LOBSTER (Ruihong): answer to S's email of 26 November 2026 about the days that stop early or are empty (78 SPY days from 2019 on, 7 empty days, 4 days with a crossed book in 2026; list in `~/data/lobster/lobster_problem_days.csv` on eumel).
 - tidyfinance: r-tidyfinance#353 and py-tidyfinance#90, the Open Source Asset Pricing releases from Hugging Face.
