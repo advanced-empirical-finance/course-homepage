@@ -52,7 +52,6 @@ Twelve pages, numbered 0 to 11, since 23 November 2026 (plan in course-homepage#
 The three assignment texts are drafted (27 November 2026): `mandatory-assignments/texts/assignment-{1,2,3}.qmd` in the course repository, rendered to PDF there and shared on Absalon at release; the folder is not on GitHub (course-repository#88). Dates: 25 Feb – 4 Mar, 8–22 Apr, 6–18 May, deadlines at 16:00.
 
 - [ ] **S:** final read of the three texts.
-- [ ] **C:** the survey for each assignment's headline numbers in live-poll, ready before its release.
 - [ ] **C:** after each deadline, extract the teams' decisions from the reports with an LLM and sort them into categories, for the discussion.
 
 ## Trading game and conference
@@ -67,6 +66,6 @@ The three assignment texts are drafted (27 November 2026): `mandatory-assignment
 
 ## Waiting for others
 
-- KU administration: kurser.ku.dk still shows the old exam (48-hour home assignment).
+- KU administration (Sara Holm-Meier): the exam dates are removed from kurser.ku.dk (30 November 2026); the 75 hours of the old exam are to move to the workload category "Projektarbejde", once S has answered her.
 - LOBSTER (Ruihong): answer to S's email of 26 November 2026 about the days that stop early or are empty (78 SPY days from 2019 on, 7 empty days, 4 days with a crossed book in 2026; list in `~/data/lobster/lobster_problem_days.csv` on eumel).
 - tidyfinance: r-tidyfinance#353 and py-tidyfinance#90, the Open Source Asset Pricing releases from Hugging Face.
