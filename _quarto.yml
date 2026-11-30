@@ -55,8 +55,10 @@ website:
             file: exercises/learning_the_sdf.qmd
           - text: "---"
           - text: "high-frequency data"
-          - text: "11 order books and realized volatility"
+          - text: "11 order books and price impact"
             file: exercises/high_frequency_data.qmd
+          - text: "12 realized volatility"
+            file: exercises/realized_volatility.qmd
       - text: trading game
         menu:
           - text: the game
@@ -108,6 +110,7 @@ website:
          - section: High-Frequency Data
            contents:
              - exercises/high_frequency_data.qmd
+             - exercises/realized_volatility.qmd
      - title: trading game
        style: docked
        contents:

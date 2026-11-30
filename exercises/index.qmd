@@ -26,7 +26,8 @@ The [lecture plan](../slides-index.qmd) shows which week each exercise belongs t
 
 **High-frequency data**
 
-11. [Order books and realized volatility](high_frequency_data.qmd)
+11. [Order books and price impact](high_frequency_data.qmd)
+12. [Realized volatility](realized_volatility.qmd)
 
 Try the tasks on your own before you read the solutions. If you have questions, discuss them with your peers or your TA: the exercise classes are open office hours. You can also post on Absalon.
 

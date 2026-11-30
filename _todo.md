@@ -42,7 +42,7 @@ Ready since 25 November 2026: the skill `lecture-notes` runs the whole workflow 
 
 ## Exercises
 
-Twelve pages, numbered 0 to 11, since 23 November 2026 (plan in course-homepage#74).
+Thirteen pages, numbered 0 to 12, since 30 November 2026 (exercise 11 split into order books and price impact, and realized volatility) (plan in course-homepage#74).
 
 - [ ] **S:** review the new and split exercise pages 3, 4, 8, 9 and 10 (pages 0–7 reviewed on 20 November 2026).
 - [ ] **C:** exercise 7 and lecture 10 read the anomaly returns with tidyfinance's `download_data()` once it returns the October 2026 release of Open Source Asset Pricing (see *Waiting for others*). tidyfinance 1.0.1 fixed the Python download, but its data are another vintage (returns in decimals, snake_case names, 1/N Sharpe ratio 2.03 instead of 2.05 in 1973–2023), so the course environment stays on 1.0.0 until then (S, 27 November 2026).
