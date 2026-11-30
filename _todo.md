@@ -1,17 +1,24 @@
 # AEF 2027: open tasks
 
-Updated 27 November 2026. **S** = Stefan, **C** = Claude. Quarto skips this file (leading underscore), so it never appears on the course homepage. Finished tasks are deleted; the decisions behind them stay in the linked issues and PRs.
+Updated 30 November 2026. **S** = Stefan, **C** = Claude. Quarto skips this file (leading underscore), so it never appears on the course homepage. Finished tasks are deleted; the decisions behind them stay in the linked issues and PRs.
 
 ## Absalon
 
-Access works since 16 November 2026 (token on eumel, renewed 19 November; sandbox course 57599). The 2027 course does not exist yet.
+Access works since 16 November 2026 (token on eumel, renewed 19 November). Since 30 November 2026, the 2027 course is built in the sandbox course *prepare-aef-2027* (97661) and copied into the real course once KU has created it. Done in the sandbox:
 
-- [ ] **C:** once KU has created the 2027 course, create in Absalon (after showing S the list):
-  - the three assignments with their deadlines (25 Feb – 4 Mar, 8–22 Apr, 6–18 May, at 16:00), each with its text as PDF from `mandatory-assignments/texts/`, published at release;
-  - peer feedback for seven days after each deadline;
-  - the discussion for the figures of exercise 1 (#70): ready, unpublished, in the sandbox (discussion 848551), to be copied;
-  - the three data files for students: `crsp_monthly.parquet`, `volare_realized_measures_daily.parquet` and `volare_realized_covariances_daily.parquet`;
-  - the group set *Trading game teams*: self sign-up, at most 3 members per group (also used by FeedbackFruits); the trading game reads its teams from it (voigtstefan/aef-sim#32).
+- old 2026 content removed; one slim front page, *Course overview*, that points to the course homepage; navigation reduced to Home, Announcements, Assignments, Discussions, Files, the reading list and People;
+- the three assignments (copied from 2026 to keep their FeedbackFruits links, pass/fail): released at 11:00 on 25 February, 8 April and 6 May, due at 16:00 on 4 March, 22 April and 18 May, each with its PDF text (hidden folder, locked until release);
+- the group set *Teams*: self sign-up, at most 3 members, empty groups Team 1 to Team 45;
+- the folder `data` with `crsp_monthly.parquet` and the two VOLARE files;
+- the discussion *Exercise 1: aggregate trading volume*;
+- the Leganto tool in the navigation; the reading list prepared as three RIS files, one per section (`~/data/absalon/` on eumel).
+
+Open:
+
+- [ ] **S:** in each assignment, open FeedbackFruits once and set it up for 2027: team submission via *Teams*, review phase from the deadline to seven days later, criteria.
+- [ ] **S:** build the Leganto reading list from the three RIS files (sections: From portfolio choice to pricing, Machine learning and the SDF, High-frequency data) and publish it.
+- [ ] **C:** after S's final read of the assignment texts, upload the final PDFs over the drafts; add the survey link to each assignment.
+- [ ] **C:** once KU has created the 2027 course (after showing S the list): copy everything from the sandbox, set the course id for the trading game scripts (`CANVAS_COURSE_ID`), check that the FeedbackFruits activities and the group set came along, and copy the Leganto list ("Select existing list", "Copy list").
 
 ## Data
 
