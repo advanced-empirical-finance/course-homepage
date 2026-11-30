@@ -175,7 +175,7 @@ The function `ledoit_wolf()` is the one of lecture 4. The function demeans the r
 #| label: r-ledoit-wolf
 ledoit_wolf <- function(x) {
   t <- nrow(x)
-  x <- sweep(x, 2, colMeans(x))
+  x <- scale(x, scale = FALSE)
   sample <- crossprod(x) / t
   target <- mean(diag(sample)) * diag(ncol(x))
   products <- map_dbl(seq_len(t), \(s) sum((tcrossprod(x[s, ]) - sample)^2))
@@ -1168,7 +1168,7 @@ Lecture 5 models the portfolio weights of all CRSP stocks as the value weights $
 $$
 \omega_{i,t} = \bar\omega_{i,t} + \frac{1}{N_t}\theta'\hat x_{i,t},
 $$
-and chooses the two coefficients $\theta$ for the highest mean-variance utility of the policy's own excess returns (Brandt, Santa-Clara and Valkanov, 2009). The website has no CRSP data, so the results in the text come from running the code below, in R and in Python, on `crsp_monthly.parquet` from Absalon, which ends in December 2025.
+and chooses the two coefficients $\theta$ for the highest mean-variance utility of the policy's own excess returns (Brandt, Santa-Clara and Valkanov, 2009). The Tidy Finance chapter *Parametric portfolio policies* ([R](https://www.tidy-finance.org/r/parametric-portfolio-policies.html), [Python](https://www.tidy-finance.org/python/parametric-portfolio-policies.html)) explains the method and its code step by step. The website has no CRSP data, so the results in the text come from running the code below, in R and in Python, on `crsp_monthly.parquet` from Absalon, which ends in December 2025.
 
 **Exercises:**
 
