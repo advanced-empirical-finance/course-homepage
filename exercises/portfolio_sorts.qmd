@@ -49,18 +49,7 @@ import numpy as np
 import polars as pl
 import tidyfinance as tf
 from mizani.formatters import percent_format
-from plotnine import (
-    aes,
-    expand_limits,
-    geom_abline,
-    geom_col,
-    geom_point,
-    geom_text,
-    ggplot,
-    labs,
-    position_dodge,
-    scale_y_continuous,
-)
+from plotnine import *
 from scipy.stats import f as f_distribution
 
 # The choices of lecture 7, so that the numbers match the slides

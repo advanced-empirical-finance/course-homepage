@@ -58,23 +58,7 @@ import numpy as np
 import polars as pl
 import tidyfinance as tf
 from mizani.formatters import percent_format
-from plotnine import (
-    aes,
-    facet_wrap,
-    geom_boxplot,
-    geom_hline,
-    geom_line,
-    ggplot,
-    labs,
-    scale_color_discrete,
-    scale_x_date,
-    scale_x_log10,
-    scale_y_continuous,
-    scale_y_log10,
-    theme,
-    theme_minimal,
-    theme_set,
-)
+from plotnine import *
 from scipy.optimize import minimize
 from sklearn.covariance import LedoitWolf
 
