@@ -15,10 +15,10 @@ Access works since 16 November 2026 (token on eumel, renewed 19 November). Since
 - FeedbackFruits, set up by S on 30 November 2026 from a rubric template and an activity template (`~/data/absalon/feedbackfruits/` on eumel): submission per team via *Teams* (PDF, `.qmd`, `.bib` if used), every student reviews two other teams' reports from two days after the deadline for seven days, then rates the reviews received; criteria in four categories (requirements, research, writing, code and reproducibility) plus an overall assessment.
 - the surveys for the headline numbers (`aef27-ma1-headline`, `aef27-ma2-headline`, `aef27-ma3-headline` in live-poll), linked in each assignment;
 - the welcome announcement, scheduled for Monday 25 January 2027, 09:00 (start of the dry run): Start here, the data, team sign-up, the discussion board.
+- the final assignment texts after S's read (1 December 2026): no GAI declaration, the headline numbers explained with a link to each survey; uploaded over the drafts.
 
 Open:
 
-- [ ] **C:** after S's final read of the assignment texts, upload the final PDFs over the drafts (new file ids: update the links in the assignment descriptions).
 - [ ] **C:** once KU has created the 2027 course (after showing S the list): copy everything from the sandbox, set the course id for the trading game scripts (`CANVAS_COURSE_ID`), check that the FeedbackFruits activities and the group set came along, and copy the Leganto list ("Select existing list", "Copy list").
 
 ## Data
@@ -49,7 +49,6 @@ Thirteen pages, numbered 0 to 12, since 30 November 2026 (exercise 11 split into
 
 The three assignment texts are drafted (27 November 2026): `mandatory-assignments/texts/assignment-{1,2,3}.qmd` in the course repository, rendered to PDF there and shared on Absalon at release; the folder is not on GitHub (course-repository#88). Dates: 25 Feb – 4 Mar, 8–22 Apr, 6–18 May, deadlines at 16:00.
 
-- [ ] **S:** final read of the three texts.
 - [ ] **C:** after each deadline, extract the teams' decisions from the reports with an LLM and sort them into categories, for the discussion.
 
 ## Trading game and conference
