@@ -92,25 +92,38 @@ website:
          - exercises/index.qmd
          - section: Start
            contents:
-             - exercises/technical-prerequisites.qmd
-             - exercises/introduction.qmd
-         - section: From Portfolio Choice to Pricing
+             - text: "0 Technical prerequisites"
+               href: exercises/technical-prerequisites.qmd
+             - text: "1 Introduction to Tidy Finance"
+               href: exercises/introduction.qmd
+         - section: From portfolio choice to pricing
            contents:
-             - exercises/mean_variance.qmd
-             - exercises/backtesting.qmd
-             - exercises/shrinkage_transaction_costs.qmd
-             - exercises/portfolio_sorts.qmd
-         - section: Machine Learning and the SDF
+             - text: "2 Mean-variance optimization"
+               href: exercises/mean_variance.qmd
+             - text: "3 Backtesting portfolio strategies"
+               href: exercises/backtesting.qmd
+             - text: "4 Shrinkage and transaction costs"
+               href: exercises/shrinkage_transaction_costs.qmd
+             - text: "5 CAPM, betas and portfolio sorts"
+               href: exercises/portfolio_sorts.qmd
+         - section: Machine learning and the SDF
            contents:
-             - exercises/machine_learning_data.qmd
-             - exercises/machine_learning.qmd
-             - exercises/factor_selection.qmd
-             - exercises/machine_learning_nonlinear.qmd
-             - exercises/learning_the_sdf.qmd
-         - section: High-Frequency Data
+             - text: "6 Data for machine learning"
+               href: exercises/machine_learning_data.qmd
+             - text: "7 Shrinking the SDF"
+               href: exercises/machine_learning.qmd
+             - text: "8 Factor selection via machine learning"
+               href: exercises/factor_selection.qmd
+             - text: "9 Neural network forecasts"
+               href: exercises/machine_learning_nonlinear.qmd
+             - text: "10 Learning the SDF and implementable portfolios"
+               href: exercises/learning_the_sdf.qmd
+         - section: High-frequency data
            contents:
-             - exercises/high_frequency_data.qmd
-             - exercises/realized_volatility.qmd
+             - text: "11 Order books and price impact"
+               href: exercises/high_frequency_data.qmd
+             - text: "12 Realized volatility"
+               href: exercises/realized_volatility.qmd
      - title: trading game
        style: docked
        contents:
