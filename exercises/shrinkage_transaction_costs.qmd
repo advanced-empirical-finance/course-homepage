@@ -58,23 +58,7 @@ import numpy as np
 import polars as pl
 import tidyfinance as tf
 from mizani.formatters import percent_format
-from plotnine import (
-    aes,
-    facet_wrap,
-    geom_boxplot,
-    geom_hline,
-    geom_line,
-    ggplot,
-    labs,
-    scale_color_discrete,
-    scale_x_date,
-    scale_x_log10,
-    scale_y_continuous,
-    scale_y_log10,
-    theme,
-    theme_minimal,
-    theme_set,
-)
+from plotnine import *
 from scipy.optimize import minimize
 from sklearn.covariance import LedoitWolf
 
@@ -191,7 +175,7 @@ The function `ledoit_wolf()` is the one of lecture 4. The function demeans the r
 #| label: r-ledoit-wolf
 ledoit_wolf <- function(x) {
   t <- nrow(x)
-  x <- sweep(x, 2, colMeans(x))
+  x <- scale(x, scale = FALSE)
   sample <- crossprod(x) / t
   target <- mean(diag(sample)) * diag(ncol(x))
   products <- map_dbl(seq_len(t), \(s) sum((tcrossprod(x[s, ]) - sample)^2))
@@ -688,7 +672,7 @@ Lecture 5 charges quadratic transaction costs: rebalancing from the drifted weig
 $$
 \omega_{t+1} = \arg\max_{\iota'\omega = 1} \ \omega'\mu - \frac{\beta}{2}(\omega - \omega_{t^+})'(\omega - \omega_{t^+}) - \frac{\gamma}{2}\omega'\Sigma\omega,
 $$
-which is the mean-variance problem with $\Sigma^* = \Sigma + \frac{\beta}{\gamma}I$ and $\mu^* = \mu + \beta\,\omega_{t^+}$ (Hautsch and Voigt, [2019](https://www.sciencedirect.com/science/article/pii/S0304407619300831)). The investor plans with the same $\beta$ that the backtest charges. Values of $\beta$ are given in basis points (bps): $\beta$ = 100 bps is $\beta = 0.01$.
+which is the mean-variance problem with $\Sigma^* = \Sigma + \frac{\beta}{\gamma}I$ and $\mu^* = \mu + \beta\,\omega_{t^+}$ (Hautsch and Voigt, [2019](https://www.sciencedirect.com/science/article/pii/S0304407619300831)). The investor plans with the same $\beta$ that the backtest charges. The Tidy Finance chapter [*Constrained optimization and backtesting*](https://www.tidy-finance.org/chapters/constrained-optimization-and-backtesting.html) runs a similar backtest with industry portfolios and proportional costs. Values of $\beta$ are given in basis points (bps): $\beta$ = 100 bps is $\beta = 0.01$.
 
 **Exercises:**
 
@@ -1184,7 +1168,7 @@ Lecture 5 models the portfolio weights of all CRSP stocks as the value weights $
 $$
 \omega_{i,t} = \bar\omega_{i,t} + \frac{1}{N_t}\theta'\hat x_{i,t},
 $$
-and chooses the two coefficients $\theta$ for the highest mean-variance utility of the policy's own excess returns (Brandt, Santa-Clara and Valkanov, 2009). The website has no CRSP data, so the results in the text come from running the code below, in R and in Python, on `crsp_monthly.parquet` from Absalon, which ends in December 2025.
+and chooses the two coefficients $\theta$ for the highest mean-variance utility of the policy's own excess returns (Brandt, Santa-Clara and Valkanov, 2009). The Tidy Finance chapter [*Parametric portfolio policies*](https://www.tidy-finance.org/chapters/parametric-portfolio-policies.html) explains the method and its code step by step, in R and Python. The website has no CRSP data, so the results in the text come from running the code below, in R and in Python, on `crsp_monthly.parquet` from Absalon, which ends in December 2025.
 
 **Exercises:**
 

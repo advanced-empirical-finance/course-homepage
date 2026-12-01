@@ -78,19 +78,7 @@ samples_shown <- 50
 import numpy as np
 import polars as pl
 import tidyfinance as tf
-from plotnine import (
-    aes,
-    coord_cartesian,
-    facet_wrap,
-    geom_histogram,
-    geom_path,
-    geom_point,
-    geom_vline,
-    ggplot,
-    labs,
-    theme_minimal,
-    theme_set,
-)
+from plotnine import *
 
 theme_set(theme_minimal())
 
