@@ -26,7 +26,6 @@ Open:
 The SPY dataset on Hugging Face (voigtstefan/sp500) has a new version since 26 November 2026: rebuilt with lobsteR (fixed signed volume, midpoint volume, halts, early closes) and extended to 23 November 2026; lectures 16 and 17 and exercise 11 use it (course-repository#87, course-homepage#142).
 
 - [ ] **C:** once LOBSTER delivers complete files for the days that stop early or are empty (see *Waiting for others*), rebuild those days and publish a new version.
-- [ ] **S:** exercise 11, SPY against ES: keep the days whose data end early (correlation 0.96, as now) or drop all ten such March days (0.97)? ES has 60.5% on 23 March 2026 while SPY looks normal that day; worth a look in VOLARE.
 
 ## Lectures
 
