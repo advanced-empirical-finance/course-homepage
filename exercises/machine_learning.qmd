@@ -34,9 +34,9 @@ library(tidyverse)
 library(nanoparquet)
 library(tidymodels)
 
-sample_start <- ymd("1973-01-01")
-sample_end <- ymd("2023-12-31")
-test_start <- ymd("2000-01-01")
+sample_start <- "1973-01-01"
+sample_end <- "2023-12-31"
+test_start <- "2000-01-01"
 months_per_year <- 12
 
 osap_url <- paste0(
@@ -46,7 +46,7 @@ osap_url <- paste0(
 download.file(osap_url, "data/osap_long_short_returns.parquet", mode = "wb")
 
 anomalies <- read_parquet("data/osap_long_short_returns.parquet") |>
-  filter(between(date, sample_start, sample_end)) |>
+  filter(date >= sample_start, date <= sample_end) |>
   select(date, where(\(x) !anyNA(x))) |>
   mutate(across(-date, \(x) x / 100), y = 1)
 anomaly_names <- setdiff(names(anomalies), c("date", "y"))

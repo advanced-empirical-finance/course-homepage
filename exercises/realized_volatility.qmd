@@ -493,7 +493,7 @@ The code follows lecture 17: the rolling means of 5 and 22 days need complete wi
 #| label: r-har
 days_week <- 5
 days_month <- 22
-estimation_end <- ymd("2020-12-31")
+estimation_end <- "2020-12-31"
 
 har_data <- es |>
   transmute(
