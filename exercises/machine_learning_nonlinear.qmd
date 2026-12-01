@@ -27,10 +27,10 @@ library(tidyverse)
 library(nanoparquet)
 library(tidymodels)
 
-sample_start <- ymd("1973-01-01")
-sample_end <- ymd("2023-12-31")
-test_start <- ymd("2000-01-01")
-validation_start <- ymd("1995-01-01")
+sample_start <- "1973-01-01"
+sample_end <- "2023-12-31"
+test_start <- "2000-01-01"
+validation_start <- "1995-01-01"
 macro_names <- c("dp", "tbl", "tms", "dfy", "svar")
 features <- c("ret_lag_1", "momentum_12", macro_names)
 hidden_units <- 5
@@ -42,7 +42,7 @@ months_per_year <- 12
 
 anomalies <- read_parquet("data/osap_long_short_returns.parquet") |>
   mutate(date = floor_date(date, "month")) |>
-  filter(between(date, sample_start, sample_end)) |>
+  filter(date >= sample_start, date <= sample_end) |>
   select(date, where(\(x) !anyNA(x)))
 returns <- as.matrix(select(anomalies, -date)) / 100
 estimation_returns <- returns[anomalies$date < test_start, ]
