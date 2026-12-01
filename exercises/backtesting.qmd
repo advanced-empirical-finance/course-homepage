@@ -1,5 +1,5 @@
 ---
-title: Backtesting portfolio strategies
+title: "Exercise 3: Backtesting portfolio strategies"
 eval: false
 ---
 

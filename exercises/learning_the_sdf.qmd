@@ -1,5 +1,5 @@
 ---
-title: Learning the SDF and implementable portfolios
+title: "Exercise 10: Learning the SDF and implementable portfolios"
 eval: false
 aliases:
   - implementable_portfolios.html

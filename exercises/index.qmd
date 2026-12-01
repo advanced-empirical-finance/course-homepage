@@ -4,6 +4,31 @@ title: Exercises
 
 The [lecture plan](../slides-index.qmd) shows which week each exercise belongs to.
 
+**Start**
+
+0. [Technical prerequisites](technical-prerequisites.qmd)
+1. [Introduction to Tidy Finance](introduction.qmd)
+
+**From portfolio choice to pricing**
+
+2. [Mean-variance optimization](mean_variance.qmd)
+3. [Backtesting portfolio strategies](backtesting.qmd)
+4. [Shrinkage and transaction costs](shrinkage_transaction_costs.qmd)
+5. [CAPM, betas and portfolio sorts](portfolio_sorts.qmd)
+
+**Machine learning and the SDF**
+
+6. [Data for machine learning](machine_learning_data.qmd)
+7. [Shrinking the SDF](machine_learning.qmd)
+8. [Factor selection via machine learning](factor_selection.qmd)
+9. [Neural network forecasts](machine_learning_nonlinear.qmd)
+10. [Learning the SDF and implementable portfolios](learning_the_sdf.qmd)
+
+**High-frequency data**
+
+11. [Order books and price impact](high_frequency_data.qmd)
+12. [Realized volatility](realized_volatility.qmd)
+
 Try the tasks on your own before you read the solutions. If you have questions, discuss them with your peers or your TA: the exercise classes are open office hours. You can also post on Absalon.
 
 The exercise sets partially subsume work I created with my colleagues Christoph Scheuch and Patrick Weiss for the books *Tidy Finance with R* and *Tidy Finance with Python* ([tidy-finance.org](https://www.tidy-finance.org)). Feedback on *every* aspect is very welcome: if you spot typos, mistakes, or anything that deserves more attention, contact me or my colleagues at [contact@tidy-finance.org](mailto:contact@tidy-finance.org).

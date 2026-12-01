@@ -26,10 +26,10 @@ Lectures are on Mondays 10â€“12 in odd weeks (CSS 35.3.12) and on Thursdays 13â€
 |  | Thu 22 Apr | Neural networks and learning the SDF | [PDF](slides/aef-14-neural-networks-and-learning-the-sdf.pdf) |  | [10](exercises/learning_the_sdf.qmd "Learning the SDF and implementable portfolios") | Chen, Pelger & Zhu (2024) |
 |  | Thu 22 Apr | [Assignment 2 deadline]{.plan-minor} |  |  |  |  |
 | 17 | Mon 26 Apr | From predictions to implementable portfolios (first hour: assignment 2 discussion) | [PDF](slides/aef-15-implementable-portfolios.pdf) |  |  | Jensen, Kelly, Malamud & Pedersen (2026) |
-|  | Thu 29 Apr | Market microstructure and high-frequency data | [PDF](slides/aef-16-market-microstructure-and-high-frequency-data.pdf) |  |  |  |
+|  | Thu 29 Apr | Market microstructure and high-frequency data | [PDF](slides/aef-16-market-microstructure-and-high-frequency-data.pdf) |  | [11](exercises/high_frequency_data.qmd "Order books and price impact") |  |
 | 18 | Thu 6 May | [Assignment 3 released]{.plan-minor} |  |  |  |  |
-| 19 | Mon 10 May | Realized volatility | [PDF](slides/aef-17-realized-volatility.pdf) |  |  | Andersen, Bollerslev, Diebold & Labys (2003) |
-|  | Thu 13 May | Realized covariances for portfolio choice | [PDF](slides/aef-18-realized-covariances-for-portfolio-choice.pdf) |  | [11](exercises/high_frequency_data.qmd "Order books and realized volatility") | Hautsch, Kyj & Oomen (2012) |
+| 19 | Mon 10 May | Realized volatility | [PDF](slides/aef-17-realized-volatility.pdf) |  | [12](exercises/realized_volatility.qmd "Realized volatility") | Andersen, Bollerslev, Diebold & Labys (2003) |
+|  | Thu 13 May | Realized covariances for portfolio choice | [PDF](slides/aef-18-realized-covariances-for-portfolio-choice.pdf) |  |  | Hautsch, Kyj & Oomen (2012) |
 | 20 | Tue 18 May | [Assignment 3 deadline]{.plan-minor} |  |  |  |  |
 |  | Thu 20 May | Conference session |  |  |  |  |
 

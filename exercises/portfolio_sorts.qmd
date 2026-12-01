@@ -1,5 +1,5 @@
 ---
-title: CAPM, betas and portfolio sorts
+title: "Exercise 5: CAPM, betas and portfolio sorts"
 eval: false
 aliases:
   - beta_estimation.html

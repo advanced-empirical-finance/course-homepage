@@ -1,5 +1,5 @@
 ---
-title: Shrinking the SDF
+title: "Exercise 7: Shrinking the SDF"
 ---
 
 These exercises go with [lecture 10](../slides/aef-10-machine-learning-foundations.pdf) and [lecture 11](../slides/aef-11-shrinking-the-sdf.pdf) and reproduce their results: ridge regression and the lasso, and how to choose their penalty. You first implement the two estimators yourself. Then you estimate them with the machine learning workflow of the lectures, *tidymodels* in R and *scikit-learn* in Python, check them against your own functions, and let the workflow choose the penalty by cross-validation.
