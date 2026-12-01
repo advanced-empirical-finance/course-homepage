@@ -14,7 +14,7 @@ This exercise goes with [lecture 17](../slides/aef-17-realized-volatility.pdf). 
 
 1. Read the VOLARE realized measures of the E-mini S&P 500 futures (ES) from `data/volare_realized_measures_daily.parquet`, the rows with `asset_class` `"future"` and `symbol` `"ES"`. In which units are the variances? Compute every day's annualized volatility from `rv5`, plot it over time on a log scale, and compute the volatility of the median day and the median of each year. Which year was the calmest, and which day the most volatile?
 2. Noise and jumps: for the 30 Dow Jones stocks in the same file (`asset_class` `"stock"` and `dow30` true), compute the means of `rv1`, `rk`, `bv5`, `rsp5` and `rsn5` relative to the mean of `rv5`, and do the same for ES. What do the ratios tell you about microstructure noise and jumps? Then compute the ratio of the means of `rv1` and `rv5` for each stock and plot it against the stock's median number of trades per day.
-3. Compute the realized variance of SPY from five-minute midquote returns of the SPY snapshots of [exercise 11](high_frequency_data.qmd), as in lecture 17, and compare it with `rv5` of ES on the same days. How large are the two volatilities in each March, and how closely do they move together from day to day? Why is the volatility of ES higher? Compare `open_price` of ES with the previous day's `close_price`.
+3. Compute the realized variance of SPY from five-minute midquote returns of the SPY snapshots of [exercise 11](high_frequency_data.qmd), as in lecture 17, and compare it with `rv5` of ES on the same days. Check first that the data of every SPY day reach the close. How large are the two volatilities in each March, and how closely do they move together from day to day? Why is the volatility of ES higher? Compare `open_price` of ES with the previous day's `close_price`.
 
 **Solutions:**
 
@@ -283,11 +283,23 @@ For SPY, the code of lecture 17 keeps the snapshots of continuous trading, takes
 #| label: r-spy-es
 first_snapshot <- hms::parse_hms("09:30:10")
 last_snapshot <- hms::parse_hms("15:59:55")
+last_trade_needed <- hms::parse_hms("15:55:00")
 sampling_interval <- "5 minutes"
+
+# The data of some days end before the close: keep the days whose last trade
+# is at 15:55 or later
+last_trades <- spy |>
+  filter(n_trades > 0) |>
+  mutate(day = as_date(ts)) |>
+  summarize(last_trade = hms::as_hms(max(ts)), .by = day)
+incomplete_days <- last_trades |>
+  filter(last_trade < last_trade_needed)
+incomplete_days
 
 spy_rv <- spy |>
   filter(between(hms::as_hms(ts), first_snapshot, last_snapshot)) |>
   mutate(day = as_date(ts), interval = floor_date(ts, sampling_interval)) |>
+  filter(!day %in% incomplete_days$day) |>
   summarize(log_price = log(last(midquote)), .by = c(year, day, interval)) |>
   mutate(ret = log_price - lag(log_price), .by = day) |>
   summarize(
@@ -297,7 +309,6 @@ spy_rv <- spy |>
   )
 
 spy_es <- spy_rv |>
-  filter(rv > 0) |>
   inner_join(es |> select(day = date, rv5), join_by(day))
 
 spy_es |>
@@ -338,7 +349,20 @@ spy_es |>
 #| label: py-spy-es
 first_snapshot = time(9, 30, 10)
 last_snapshot = time(15, 59, 55)
+last_trade_needed = time(15, 55)
 sampling_interval = "5m"
+
+# The data of some days end before the close: keep the days whose last trade
+# is at 15:55 or later
+last_trades = (
+    spy.filter(pl.col("n_trades") > 0)
+    .group_by(day=pl.col("ts").dt.date())
+    .agg(last_trade=pl.col("ts").max().dt.time())
+)
+incomplete_days = last_trades.filter(pl.col("last_trade") < last_trade_needed).sort(
+    "day"
+)
+print(incomplete_days)
 
 spy_rv = (
     spy.filter(pl.col("ts").dt.time().is_between(first_snapshot, last_snapshot))
@@ -346,6 +370,7 @@ spy_rv = (
         day=pl.col("ts").dt.date(),
         interval=pl.col("ts").dt.truncate(sampling_interval),
     )
+    .filter(~pl.col("day").is_in(incomplete_days["day"].implode()))
     .group_by("year", "day", "interval", maintain_order=True)
     .agg(log_price=pl.col("midquote").last().log())
     .with_columns(ret=pl.col("log_price").diff().over("day"))
@@ -353,9 +378,7 @@ spy_rv = (
     .agg(rv=(pl.col("ret") ** 2).sum(), n_returns=pl.col("ret").count())
 )
 
-spy_es = spy_rv.filter(pl.col("rv") > 0).join(
-    es.select(pl.col("date").alias("day"), "rv5"), on="day"
-)
+spy_es = spy_rv.join(es.select(pl.col("date").alias("day"), "rv5"), on="day")
 
 print(
     spy_es.select(
@@ -395,10 +418,23 @@ spy_es_by_year = spy_es.group_by("year").agg(
 :::
 
 ```{.default .code-output}
+#> # A tibble: 10 × 2
+#>    day        last_trade
+#>    <date>     <time>    
+#>  1 2019-03-08 15:44:05  
+#>  2 2021-03-05 09:41:15  
+#>  3 2021-03-11 10:00:00  
+#>  4 2021-03-26 10:30:00  
+#>  5 2021-03-31 15:40:40  
+#>  6 2022-03-31 09:31:20  
+#>  7 2023-03-10 15:31:15  
+#>  8 2024-03-01 11:30:00  
+#>  9 2025-03-03 10:30:00  
+#> 10 2025-03-24 15:30:00  
 #> # A tibble: 1 × 4
 #>    days marches es_to_spy correlation
 #>   <int>   <int>     <dbl>       <dbl>
-#> 1   371      17      1.89       0.957
+#> 1   362      17      1.88       0.973
 #>   weekday median_overnight_change
 #> 1     Mon               0.2321326
 #> 2     Tue               0.0000000
@@ -409,9 +445,11 @@ spy_es_by_year = spy_es.group_by("year").agg(
 
 ![Annualized volatility of SPY from five-minute midquote returns and of ES from `rv5` in March of each year from 2010 to 2026, on the days with both, on a log scale, from the R code above.](figures/high-frequency-spy-es-volatility.png){fig-alt="Two lines against the year on a log scale: ES lies above SPY in every March, both lowest in 2017 (7.8% and 6.3%) and highest in 2020 (83.5% and 59.7%); the gap is widest in 2026 (22.1% and 13.1%)."}
 
-SPY has 414 days with 77 five-minute returns each. One day, 31 March 2022, has a realized variance of zero: in the snapshots of that day, the midquote stops moving a few minutes after the open, a gap in the data. The code leaves this day out. On five more days, the data end before noon (5, 11 and 26 March 2021, 1 March 2024 and 3 March 2025), so their RV misses the rest of the day. ES starts in September 2009, so the two overlap on 371 days in the 17 Marches from 2010 to 2026.
+SPY has 414 days in the 19 Marches. On ten of them, the data end before the close: the last trade comes between 9:31 (31 March 2022) and 15:44 (8 March 2019). Their realized variance would miss the rest of the day, so the code leaves them out; the other 404 days have 77 five-minute returns each. ES starts in September 2009, so the two overlap on 362 days in the 17 Marches from 2010 to 2026.
 
-The two volatilities move together closely: the daily log RVs have a correlation of 0.96, and both are highest in March 2020, with 59.7% for SPY and 83.5% for ES. On the log scale, the two lines run almost parallel until 2025: ES is more volatile in every March by a similar factor, for example 9.7% against 7.9% in March 2024. In March 2026, the gap is wider (22.1% against 13.1%), mostly because of one day: on Monday, 23 March 2026, ES has an annualized volatility of 60.5% and SPY of 15.0%. On average, `rv5` of ES is 1.89 times the RV of SPY, between 1.45 (2019) and 2.86 (2026). Both follow the S&P 500, so the difference lies in the hours. From Tuesday to Friday, ES opens at the previous day's close (the median change is zero); only on Mondays, after the weekend, it opens with a gap (median 0.23%). So a day of ES in VOLARE covers the trading of the futures from the evening before, almost 24 hours. The RV of SPY covers only the 6.5 hours of continuous trading, from 9:35 to 16:00. The hours outside, mostly the night, carry about 47% of the variance of ES ($1 - 1/1.89$).
+The two volatilities move together closely: the daily log RVs have a correlation of 0.97, and both are highest in March 2020, with 59.7% for SPY and 83.5% for ES. On the log scale, the two lines run almost parallel until 2025: ES is more volatile in every March by a similar factor, for example 9.8% against 8.1% in March 2024. On average, `rv5` of ES is 1.88 times the RV of SPY, between 1.39 (2025) and 2.86 (2026). Both follow the S&P 500, so the difference lies in the hours. From Tuesday to Friday, ES opens at the previous day's close (the median change is zero); only on Mondays, after the weekend, it opens with a gap (median 0.23%). So a day of ES in VOLARE covers the trading of the futures from the evening before, almost 24 hours. The RV of SPY covers only the 6.5 hours of continuous trading, from 9:35 to 16:00. The hours outside, mostly the night, carry about 47% of the variance of ES ($1 - 1/1.88$).
+
+Monday, 23 March 2026 shows the night at work, and it explains why the gap is widest in March 2026 (22.1% against 13.1%). ES opened on Sunday evening about 1% below Friday's close and rose by up to 2.4% during the night; SPY's first midquote on Monday was 1.5% above its last on Friday. SPY's snapshots start at 9:30 and miss the swing, so its RV gives an annualized volatility of 15.0% that day, against 60.5% for ES. Without this day, the ratio in March 2026 is 2.0.
 
 ## Forecasting volatility
 
