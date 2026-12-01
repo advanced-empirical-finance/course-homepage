@@ -29,11 +29,14 @@ The chapter and the lecture use the same tools on different data. Lecture 10 wor
 #| eval: false
 library(tidyfinance)
 
+start_date <- "1960-01-01"
+end_date <- "2024-12-31"
+
 factors_q_monthly <- download_data(
   domain = "Global Q",
   dataset = "q5_factors_monthly_2024",
-  start_date = "1960-01-01",
-  end_date = "2024-12-31"
+  start_date = start_date,
+  end_date = end_date
 )
 ```
 
@@ -44,11 +47,14 @@ factors_q_monthly <- download_data(
 #| eval: false
 import tidyfinance as tf
 
+start_date = "1960-01-01"
+end_date = "2024-12-31"
+
 factors_q_monthly = tf.download_data(
     domain="Global Q",
     dataset="q5_factors_monthly_2024",
-    start_date="1960-01-01",
-    end_date="2024-12-31",
+    start_date=start_date,
+    end_date=end_date,
 )
 ```
 
