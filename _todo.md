@@ -58,7 +58,7 @@ The three assignment texts are drafted (27 November 2026): `mandatory-assignment
 
 ## Live polls and live slides
 
-- [ ] **S + C:** in the week before lecture 1, open a poll page on KU Wi-Fi, from a laptop and a phone. KU IT (16 November 2026): new domains are blocked for up to 48 hours and then released if harmless; eumel's address works from KU now. Keep the address unchanged, or it is blocked again for up to 48 hours.
+- Poll page tested on KU Wi-Fi on 2 December 2026 from a laptop, a phone and an iPad: all answers arrived. Keep the address `eumel.tail81c88a.ts.net` unchanged; a new domain is blocked by KU's filter for up to 48 hours. If it changes, test again before the next lecture.
 - Live slides: S opens them in the browser at `http://eumel:8444/` (Tailscale only, not public), not from a downloaded file, because the polls and sliders don't run from a file. **C** renders them with `live-slides` (all decks) or `live-slides 5` (one lecture) after every change.
 
 ## Waiting for others
