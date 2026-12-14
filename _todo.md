@@ -1,6 +1,6 @@
 # AEF 2027: open tasks
 
-Updated 30 November 2026. **S** = Stefan, **C** = Claude. Quarto skips this file (leading underscore), so it never appears on the course homepage. Finished tasks are deleted; the decisions behind them stay in the linked issues and PRs.
+Updated 14 December 2026. **S** = Stefan, **C** = Claude. Quarto skips this file (leading underscore), so it never appears on the course homepage. Finished tasks are deleted; the decisions behind them stay in the linked issues and PRs.
 
 ## Absalon
 
@@ -15,11 +15,12 @@ Access works since 16 November 2026 (token on eumel, renewed 19 November). Since
 - FeedbackFruits, set up by S on 30 November 2026 from a rubric template and an activity template (`~/data/absalon/feedbackfruits/` on eumel): submission per team via *Teams* (PDF, `.qmd`, `.bib` if used), every student reviews two other teams' reports from two days after the deadline for seven days, then rates the reviews received; criteria in four categories (requirements, research, writing, code and reproducibility) plus an overall assessment.
 - the surveys for the headline numbers (`aef27-ma1-headline`, `aef27-ma2-headline`, `aef27-ma3-headline` in live-poll), linked in each assignment;
 - the welcome announcement, scheduled for Monday 25 January 2027, 09:00 (start of the dry run): Start here, the data, team sign-up, the discussion board.
+- the Absalon guard (14 December 2026): Claude on eumel reads the discussion board every morning at 07:47 (January to May); on lecture days with open questions, and on any day with a problem (licensed data, solutions during an assignment), S gets one push notification with drafted replies; nothing is posted without S's OK.
 - the final assignment texts after S's read (1 December 2026): no GAI declaration, the headline numbers explained with a link to each survey; uploaded over the drafts.
 
 Open:
 
-- [ ] **C:** once KU has created the 2027 course (after showing S the list): copy everything from the sandbox, set the course id for the trading game scripts (`CANVAS_COURSE_ID`), check that the FeedbackFruits activities and the group set came along, and copy the Leganto list ("Select existing list", "Copy list").
+- [ ] **C:** once KU has created the 2027 course (after showing S the list): copy everything from the sandbox, set the course id for the trading game scripts (`CANVAS_COURSE_ID`) and for the Absalon guard (`COURSE_ID` in `~/claude-home/absalon-guard/guard.py` on eumel), check that the FeedbackFruits activities and the group set came along, and copy the Leganto list ("Select existing list", "Copy list").
 
 ## Data
 
