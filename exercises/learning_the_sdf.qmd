@@ -30,7 +30,7 @@ Lecture 14 describes Chen–Pelger–Zhu light in words: two networks play a gam
 
 **Solutions:**
 
-The setup reads the long-short returns of [exercise 7](machine_learning.qmd), keeps the anomalies with complete returns from January 1973 to December 2023 and converts the returns from percent to decimals, as in [exercise 9](machine_learning_nonlinear.qmd). The dates split the months into the training (until 1994), validation (1995–1999) and test sample (from 2000), and `sharpe_ratio()` annualizes the Sharpe ratio of monthly returns.
+The setup reads the long-short returns that [exercise 7](machine_learning.qmd) stored and keeps the anomalies with complete returns from January 1973 to December 2023, as in [exercise 9](machine_learning_nonlinear.qmd). The dates split the months into the training (until 1994), validation (1995–1999) and test sample (from 2000), and `sharpe_ratio()` annualizes the Sharpe ratio of monthly returns.
 
 ::: {.panel-tabset group="language"}
 ## R
@@ -45,11 +45,10 @@ test_start <- "2000-01-01"
 validation_start <- "1995-01-01"
 months_per_year <- 12
 
-anomalies <- read_parquet("data/osap_long_short_returns.parquet") |>
-  mutate(date = floor_date(date, "month")) |>
+anomalies <- read_parquet("data/anomalies_osap_monthly.parquet") |>
   filter(date >= sample_start, date <= sample_end) |>
   select(date, where(\(x) !anyNA(x)))
-returns <- as.matrix(select(anomalies, -date)) / 100
+returns <- as.matrix(select(anomalies, -date))
 
 sharpe_ratio <- function(x) mean(x) / sd(x) * sqrt(months_per_year)
 ```
@@ -69,14 +68,13 @@ validation_start = date(1995, 1, 1)
 months_per_year = 12
 
 anomalies = (
-    pl.read_parquet("data/osap_long_short_returns.parquet")
-    .with_columns(pl.col("date").dt.truncate("1mo"))
+    pl.read_parquet("data/anomalies_osap_monthly.parquet")
     .filter(pl.col("date").is_between(sample_start, sample_end))
 )
 complete = [
     c for c in anomalies.columns if c != "date" and anomalies[c].null_count() == 0
 ]
-returns = anomalies.select(complete).to_numpy() / 100
+returns = anomalies.select(complete).to_numpy()
 
 
 def sharpe_ratio(x):
@@ -581,7 +579,6 @@ macro <- read_parquet("data/macro_predictors.parquet") |>
 
 panel <- anomalies |>
   pivot_longer(-date, names_to = "anomaly", values_to = "ret") |>
-  mutate(ret = ret / 100) |>
   arrange(anomaly, date) |>
   mutate(
     ret_lag_1 = lag(ret),
@@ -689,7 +686,6 @@ macro = (
 panel = (
     anomalies.select("date", *complete)
     .unpivot(index="date", variable_name="anomaly", value_name="ret")
-    .with_columns(pl.col("ret") / 100)
     .sort("anomaly", "date")
     .with_columns(
         ret_lag_1=pl.col("ret").shift(1).over("anomaly"),

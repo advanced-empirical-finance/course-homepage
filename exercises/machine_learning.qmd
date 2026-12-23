@@ -20,7 +20,7 @@ The application is the running example of the machine learning lectures: the *fa
 
 **Solutions:**
 
-We read the long-short returns directly from the October 2026 data release of Open Source Asset Pricing; once `tidyfinance` supports this source, `download_data()` will do the same. The returns are in percent. `select(where(...))` (R) and the list of complete columns (Python) keep the anomalies without missing months. `y`, a one in every month, is the dependent variable of all regressions on this page. As in lecture 10, `make_splits()` (R) and `.filter()` (Python) split the months by date into the estimation and the test sample, and the matrices `x_estimation` and `x_test` hold the anomaly returns for our own functions.
+`download_data()` from `tidyfinance` downloads the long-short returns from Open Source Asset Pricing. We name the October 2026 release explicitly, so that the numbers on this page stay the same when a new release comes out. The returns are decimals, and every month is dated by its first day. `select(where(...))` (R) and the list of complete columns (Python) keep the anomalies without missing months. `y`, a one in every month, is the dependent variable of all regressions on this page. As in lecture 10, `make_splits()` (R) and `.filter()` (Python) split the months by date into the estimation and the test sample, and the matrices `x_estimation` and `x_test` hold the anomaly returns for our own functions.
 
 `sharpe_ratio_vec()` (R) and `sharpe_ratio()` (Python) return the annualized Sharpe ratio of a vector of portfolio returns. Cross-validation below uses them as a metric, and a metric of the workflow always takes two arguments: the observed outcome (`truth` in R, `y` in Python) and the prediction (`estimate`, `y_pred`). The predictions of our regressions are the portfolio returns, so the Sharpe ratio needs only the second argument and ignores the first.
 
@@ -31,6 +31,7 @@ The output blocks after the R code show what R prints. The Python code prints th
 ```{r}
 #| label: r-load-anomalies
 library(tidyverse)
+library(tidyfinance)
 library(nanoparquet)
 library(tidymodels)
 
@@ -39,16 +40,13 @@ sample_end <- "2023-12-31"
 test_start <- "2000-01-01"
 months_per_year <- 12
 
-osap_url <- paste0(
-  "https://huggingface.co/datasets/OpenSourceAP/CrossSection/resolve/",
-  "Data-Release-2026.10/Portfolios/Full%20Sets%20OP/PredictorLSretWide.parquet"
-)
-download.file(osap_url, "data/osap_long_short_returns.parquet", mode = "wb")
+download_data("Open Source Asset Pricing", release = "2026.10") |>
+  write_parquet("data/anomalies_osap_monthly.parquet")
 
-anomalies <- read_parquet("data/osap_long_short_returns.parquet") |>
+anomalies <- read_parquet("data/anomalies_osap_monthly.parquet") |>
   filter(date >= sample_start, date <= sample_end) |>
   select(date, where(\(x) !anyNA(x))) |>
-  mutate(across(-date, \(x) x / 100), y = 1)
+  mutate(y = 1)
 anomaly_names <- setdiff(names(anomalies), c("date", "y"))
 sample_split <- make_splits(
   filter(anomalies, date < test_start),
@@ -89,6 +87,7 @@ from datetime import date
 
 import numpy as np
 import polars as pl
+import tidyfinance as tf
 from plotnine import *
 from sklearn.base import clone
 from sklearn.linear_model import ElasticNet
@@ -100,19 +99,17 @@ sample_end = date(2023, 12, 31)
 test_start = date(2000, 1, 1)
 months_per_year = 12
 
-osap_url = (
-    "https://huggingface.co/datasets/OpenSourceAP/CrossSection/resolve/"
-    "Data-Release-2026.10/Portfolios/Full%20Sets%20OP/PredictorLSretWide.parquet"
+tf.download_data("Open Source Asset Pricing", release="2026.10").write_parquet(
+    "data/anomalies_osap_monthly.parquet"
 )
-pl.read_parquet(osap_url).write_parquet("data/osap_long_short_returns.parquet")
 
-anomalies = pl.read_parquet("data/osap_long_short_returns.parquet").filter(
+anomalies = pl.read_parquet("data/anomalies_osap_monthly.parquet").filter(
     pl.col("date").is_between(sample_start, sample_end)
 )
 anomaly_names = [
     c for c in anomalies.columns if c != "date" and anomalies[c].null_count() == 0
 ]
-anomalies = anomalies.select("date", pl.col(anomaly_names) / 100, y=pl.lit(1.0))
+anomalies = anomalies.select("date", pl.col(anomaly_names), y=pl.lit(1.0))
 estimation_months = anomalies.filter(pl.col("date") < test_start)
 test_months = anomalies.filter(pl.col("date") >= test_start)
 print(len(anomaly_names))
