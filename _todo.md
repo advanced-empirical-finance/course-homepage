@@ -1,6 +1,6 @@
 # AEF 2027: open tasks
 
-Updated 23 December 2026. **S** = Stefan, **C** = Claude. Quarto skips this file (leading underscore), so it never appears on the course homepage. Finished tasks are deleted; the decisions behind them stay in the linked issues and PRs.
+Updated 24 December 2026. **S** = Stefan, **C** = Claude. Quarto skips this file (leading underscore), so it never appears on the course homepage. Finished tasks are deleted; the decisions behind them stay in the linked issues and PRs.
 
 ## Absalon
 
@@ -30,7 +30,8 @@ The SPY dataset on Hugging Face (voigtstefan/sp500) has a new version since 26 N
 
 ## Lectures
 
-- [ ] **C:** render lectures 10 and 15 on eumel and commit their PDFs: since 23 December 2026, lecture 10 reads the anomaly returns and lecture 15 the factor library with its trading costs through tidyfinance.
+Since 23 December 2026, lecture 10 reads the anomaly returns and lecture 15 the factor library with its trading costs through tidyfinance (course-repository#91).
+
 - [ ] **C:** lecture 15: the slides on the construction premium still read private files (Scheuch & Voigt, 2026); replace them once the paper is public, so that students can render the deck.
 
 ## Lecture notes from transcripts
