@@ -30,7 +30,7 @@ The SPY dataset on Hugging Face (voigtstefan/sp500) has a new version since 26 N
 
 ## Lectures
 
-- [ ] **C:** lecture 15: read the factor library and its trading costs with tidyfinance's Hugging Face download once they are released there (before the semester), instead of the private paper files, so that students can render the deck.
+- [ ] **S:** lecture 15: the construction premium slides (Scheuch & Voigt, 2026) still read private files of the paper on eumel, so students cannot render the deck. Decide: numbers written into the deck, small result files in the course repository, or private until the paper is public.
 
 ## Lecture notes from transcripts
 
@@ -44,7 +44,6 @@ Ready since 25 November 2026: the skill `lecture-notes` runs the whole workflow 
 
 Thirteen pages, numbered 0 to 12, since 30 November 2026 (exercise 11 split into order books and price impact, and realized volatility) (plan in course-homepage#74). Reviewed by S: pages 0–7 on 20 November, 3 and 4 again on 30 November, 8 to 10 on 1 December 2026; the high-frequency pages before the split.
 
-- [ ] **C:** exercise 7 and lecture 10 read the anomaly returns with tidyfinance's `download_data()` once it returns the October 2026 release of Open Source Asset Pricing (see *Waiting for others*). tidyfinance 1.0.1 fixed the Python download, but its data are another vintage (returns in decimals, snake_case names, 1/N Sharpe ratio 2.03 instead of 2.05 in 1973–2023), so the course environment stays on 1.0.0 until then (S, 27 November 2026).
 
 ## Assignments
 
@@ -65,4 +64,3 @@ The three assignment texts are drafted (27 November 2026): `mandatory-assignment
 ## Waiting for others
 
 - LOBSTER (Ruihong): answer to S's email of 26 November 2026 about the days that stop early or are empty (78 SPY days from 2019 on, 7 empty days, 4 days with a crossed book in 2026; list in `~/data/lobster/lobster_problem_days.csv` on eumel).
-- tidyfinance: r-tidyfinance#353 and py-tidyfinance#90, the Open Source Asset Pricing releases from Hugging Face.
