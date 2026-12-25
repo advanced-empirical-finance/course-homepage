@@ -1,6 +1,6 @@
 # AEF 2027: open tasks
 
-Updated 14 December 2026. **S** = Stefan, **C** = Claude. Quarto skips this file (leading underscore), so it never appears on the course homepage. Finished tasks are deleted; the decisions behind them stay in the linked issues and PRs.
+Updated 24 December 2026. **S** = Stefan, **C** = Claude. Quarto skips this file (leading underscore), so it never appears on the course homepage. Finished tasks are deleted; the decisions behind them stay in the linked issues and PRs.
 
 ## Absalon
 
@@ -20,7 +20,7 @@ Access works since 16 November 2026 (token on eumel, renewed 19 November). Since
 
 Open:
 
-- [ ] **C:** once KU has created the 2027 course (after showing S the list): copy everything from the sandbox, set the course id for the trading game scripts (`CANVAS_COURSE_ID`) and for the Absalon guard (`COURSE_ID` in `~/claude-home/absalon-guard/guard.py` on eumel), check that the FeedbackFruits activities and the group set came along, and copy the Leganto list ("Select existing list", "Copy list").
+- [ ] **C:** once KU has created the 2027 course (not visible to S yet on 23 December 2026; after showing S the list): copy everything from the sandbox, set the course id for the trading game scripts (`CANVAS_COURSE_ID`) and for the Absalon guard (`COURSE_ID` in `~/claude-home/absalon-guard/guard.py` on eumel), check that the FeedbackFruits activities and the group set came along, and copy the Leganto list ("Select existing list", "Copy list").
 
 ## Data
 
@@ -30,7 +30,9 @@ The SPY dataset on Hugging Face (voigtstefan/sp500) has a new version since 26 N
 
 ## Lectures
 
-- [ ] **C:** lecture 15: read the factor library and its trading costs with tidyfinance's Hugging Face download once they are released there (before the semester), instead of the private paper files, so that students can render the deck.
+Since 23 December 2026, lecture 10 reads the anomaly returns and lecture 15 the factor library with its trading costs through tidyfinance (course-repository#91).
+
+- [ ] **C:** lecture 15: the slides on the construction premium still read private files (Scheuch & Voigt, 2026); replace them once the paper is public, so that students can render the deck.
 
 ## Lecture notes from transcripts
 
@@ -44,7 +46,7 @@ Ready since 25 November 2026: the skill `lecture-notes` runs the whole workflow 
 
 Thirteen pages, numbered 0 to 12, since 30 November 2026 (exercise 11 split into order books and price impact, and realized volatility) (plan in course-homepage#74). Reviewed by S: pages 0–7 on 20 November, 3 and 4 again on 30 November, 8 to 10 on 1 December 2026; the high-frequency pages before the split.
 
-- [ ] **C:** exercise 7 and lecture 10 read the anomaly returns with tidyfinance's `download_data()` once it returns the October 2026 release of Open Source Asset Pricing (see *Waiting for others*). tidyfinance 1.0.1 fixed the Python download, but its data are another vintage (returns in decimals, snake_case names, 1/N Sharpe ratio 2.03 instead of 2.05 in 1973–2023), so the course environment stays on 1.0.0 until then (S, 27 November 2026).
+Since 23 December 2026, exercise 7 and lecture 10 download the anomaly returns with tidyfinance 1.1.0 (October 2026 release of Open Source Asset Pricing) into `data/anomalies_osap_monthly.parquet`, which exercises 9 and 10 read too. The other machine learning lectures still read the original file, `data/osap_long_short_returns.parquet` (same returns, in percent).
 
 ## Assignments
 
@@ -65,4 +67,3 @@ The three assignment texts are drafted (27 November 2026): `mandatory-assignment
 ## Waiting for others
 
 - LOBSTER (Ruihong): answer to S's email of 26 November 2026 about the days that stop early or are empty (78 SPY days from 2019 on, 7 empty days, 4 days with a crossed book in 2026; list in `~/data/lobster/lobster_problem_days.csv` on eumel).
-- tidyfinance: r-tidyfinance#353 and py-tidyfinance#90, the Open Source Asset Pricing releases from Hugging Face.
