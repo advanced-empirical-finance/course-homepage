@@ -30,9 +30,7 @@ The SPY dataset on Hugging Face (voigtstefan/sp500) has a new version since 26 N
 
 ## Lectures
 
-Since 23 December 2026, lecture 10 reads the anomaly returns and lecture 15 the factor library with its trading costs through tidyfinance (course-repository#91).
-
-- [ ] **C:** lecture 15: the slides on the construction premium still read private files (Scheuch & Voigt, 2026); replace them once the paper is public, so that students can render the deck.
+Since 25 December 2026, lectures 9 to 15 download the anomaly returns, and lecture 15 the factor library with its trading costs, through tidyfinance (course-repository#92), and lecture 15 states the results of Scheuch & Voigt (2026) in the slides themselves (course-repository#93).
 
 ## Lecture notes from transcripts
 
@@ -46,7 +44,7 @@ Ready since 25 November 2026: the skill `lecture-notes` runs the whole workflow 
 
 Thirteen pages, numbered 0 to 12, since 30 November 2026 (exercise 11 split into order books and price impact, and realized volatility) (plan in course-homepage#74). Reviewed by S: pages 0–7 on 20 November, 3 and 4 again on 30 November, 8 to 10 on 1 December 2026; the high-frequency pages before the split.
 
-Since 23 December 2026, exercise 7 and lecture 10 download the anomaly returns with tidyfinance 1.1.0 (October 2026 release of Open Source Asset Pricing) into `data/anomalies_osap_monthly.parquet`, which exercises 9 and 10 read too. The other machine learning lectures still read the original file, `data/osap_long_short_returns.parquet` (same returns, in percent).
+Since 23 December 2026, exercise 7 and lecture 10 download the anomaly returns with tidyfinance 1.1.0 (October 2026 release of Open Source Asset Pricing) into `data/anomalies_osap_monthly.parquet`, which exercises 9 and 10 read too. The lectures download the same returns themselves.
 
 ## Assignments
 
