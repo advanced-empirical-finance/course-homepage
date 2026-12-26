@@ -30,9 +30,8 @@ The SPY dataset on Hugging Face (voigtstefan/sp500) has a new version since 26 N
 
 ## Lectures
 
-Since 25 December 2026, lectures 9 to 15 download the anomaly returns, and lecture 15 the factor library with its trading costs, through tidyfinance (course-repository#92).
+Since 25 December 2026, lectures 9 to 15 download the anomaly returns, and lecture 15 the factor library with its trading costs, through tidyfinance (course-repository#92), and lecture 15 reads the results of Scheuch & Voigt (2026) from small files in the course repository (course-repository#93).
 
-- [ ] **C:** lecture 15: the slides on the construction premium still read private files (Scheuch & Voigt, 2026); replace them once the paper is public, so that students can render the deck.
 
 ## Lecture notes from transcripts
 
