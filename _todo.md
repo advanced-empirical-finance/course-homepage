@@ -26,7 +26,7 @@ Open:
 
 The SPY dataset on Hugging Face (voigtstefan/sp500) has a new version since 26 November 2026: rebuilt with lobsteR (fixed signed volume, midpoint volume, halts, early closes) and extended to 23 November 2026; lectures 16 and 17 and exercise 11 use it (course-repository#87, course-homepage#142).
 
-- [ ] **C:** once LOBSTER delivers complete files for the days that stop early or are empty (see *Waiting for others*), rebuild those days and publish a new version.
+The problem days (early stops, empty days, crossed books) stay as they are: LOBSTER will not deliver complete files (S, 31 December 2026).
 
 ## Lectures
 
@@ -61,7 +61,3 @@ The three assignment texts are drafted (27 November 2026): `mandatory-assignment
 
 - Poll page tested on KU Wi-Fi on 2 December 2026 from a laptop, a phone and an iPad: all answers arrived. Keep the address `eumel.tail81c88a.ts.net` unchanged; a new domain is blocked by KU's filter for up to 48 hours. If it changes, test again before the next lecture.
 - Live slides: S opens them in the browser at `http://eumel:8444/` (Tailscale only, not public), not from a downloaded file, because the polls and sliders don't run from a file. **C** renders them with `live-slides` (all decks) or `live-slides 5` (one lecture) after every change.
-
-## Waiting for others
-
-- LOBSTER (Ruihong): answer to S's email of 26 November 2026 about the days that stop early or are empty (78 SPY days from 2019 on, 7 empty days, 4 days with a crossed book in 2026; list in `~/data/lobster/lobster_problem_days.csv` on eumel).
